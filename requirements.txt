@@ -1,0 +1,6 @@
+pyTelegramBotAPI
+aiohttp
+motor
+dnspython
+Pillow
+python-dotenv
