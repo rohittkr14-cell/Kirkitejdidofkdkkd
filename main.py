@@ -83,7 +83,7 @@ async def start_cmd(message):
     if solo.has_game(message.chat.id): 
         return await solo.bot.reply_to(message, f"{solo.pe('⚠️')} A Solo game is already running! Use /cancel to end it first.")
     if team.get_team_match(message.chat.id):
-        return await solo.bot.reply_to(message, f"{solo.pe('⚠️')} A Team match is already running! Use /endcricket to end it first.")
+        return await solo.bot.reply_to(message, f"{solo.pe('⚠️')} A Team match is already running! Use /match_end to end it first.")
 
     # 4. Group Chat Menu (Solo vs Team)
     rows = [
