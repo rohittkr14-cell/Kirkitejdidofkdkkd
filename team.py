@@ -32,6 +32,9 @@ FUNNY_COMMS = {
 # Pending Team Names dictionary to track DMs for custom names
 PENDING_TEAM_NAMES = {}
 
+chat_message_counts = {}
+MILESTONES = {1000, 5000, 10000, 15000, 20000, 25000, 30000, 35000, 40000, 45000, 50000}
+
 # ==========================================
 # 1. STATE & DATA STRUCTURES
 # ==========================================
