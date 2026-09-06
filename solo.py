@@ -4083,7 +4083,7 @@ async def set_bot_commands():
         BotCommand("startsolo", "Force start a Solo Match"),
         BotCommand("addsolo", "Add user to live match (Reply)"),
         BotCommand("join", "Join open lobby match in Group"),
-        BotCommand("addsolo", "Add user to live match (Reply)"),
+        BotCommand("join_team", "Request to join a team match"),
         BotCommand("join_solo", "Request to join a solo match"),
         BotCommand("leave", "Leave open lobby match in Group"),
         BotCommand("botplay", "Play Group 1v1 vs Bot"),
