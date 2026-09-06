@@ -3871,6 +3871,7 @@ async def tourcontinue_cmd(message):
 # ==========================================
 async def set_bot_commands():
     cmds = [
+        BotCommand("start", "Start and play a match"),
         BotCommand("help", "Guides & How to Play"),
         BotCommand("startsolo", "Force start a Solo Match"),
         BotCommand("addsolo", "Add user to live match (Reply)"),
