@@ -3871,7 +3871,7 @@ async def tourcontinue_cmd(message):
 # ==========================================
 async def set_bot_commands():
     cmds = [
-        BotCommand("start", "Start and play a match"),
+        BotCommand("start", "Start and play a game"),
         BotCommand("help", "Guides & How to Play"),
         BotCommand("startsolo", "Force start a Solo Match"),
         BotCommand("addsolo", "Add user to live match (Reply)"),
@@ -3932,6 +3932,26 @@ async def set_bot_commands():
         BotCommand("resume_team", "Resume Team Match"),
         BotCommand("scoreboard", "Live Team Scoreboard"),
         BotCommand("bet", "Place a bet on a Team (1.88x)"),
+        
+        # 🔨 --- AUCTION COMMANDS --- 🔨
+        BotCommand("addteam", "Add an auction team"),
+        BotCommand("rmteam", "Remove an auction team"),
+        BotCommand("purse", "View all teams & purses"),
+        BotCommand("team", "Look up a specific team"),
+        BotCommand("addbidder", "Add extra bidder for a team"),
+        BotCommand("changebidder", "Change extra bidder"),
+        BotCommand("auctioninfo", "View live auction info"),
+        BotCommand("auctionstart", "Start bidding for a player"),
+        BotCommand("bid", "Place a bid on active player"),
+        BotCommand("finalbid", "Force close active bidding"),
+        BotCommand("unsold", "View unsold players list"),
+        BotCommand("reset", "Reset a sold player"),
+        BotCommand("top", "Top 10 expensive players"),
+        BotCommand("pauseauction", "Pause auction & Save"),
+        BotCommand("resumeauction", "Resume paused auction"),
+        BotCommand("endauction", "End auction & Get Report"),
+        
+        # 🛡️ --- ADMIN & FUN COMMANDS --- 🛡️
         BotCommand("mute", "Mute a user"),
         BotCommand("unmute", "Unmute a user"),
         BotCommand("ban", "Ban a user"),
