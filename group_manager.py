@@ -1,3 +1,61 @@
+import re
+import html
+import asyncio
+from telebot.types import ChatPermissions
+
+# 🔥 Import bot and other essentials from solo.py 🔥
+import solo
+from solo import bot, db, pe
+
+# ==========================================
+# HELPER FUNCTIONS
+# ==========================================
+async def is_real_admin(chat_id: int, user_id: int) -> bool:
+    if user_id == solo.ROOT_ADMIN_ID or user_id in solo.DYNAMIC_ADMINS:
+        return True
+    try:
+        member = await bot.get_chat_member(chat_id, user_id)
+        if member.status == 'creator':
+            return True
+        if member.status == 'administrator':
+            if member.can_restrict_members or member.can_delete_messages or member.can_promote_members:
+                return True
+        return False
+    except Exception:
+        return False
+
+async def extract_mod_args(message):
+    target_id = None
+    target_name = "User"
+    reason = "Not specified"
+    parts = message.text.split()
+    
+    if message.reply_to_message:
+        target_id = message.reply_to_message.from_user.id
+        target_name = message.reply_to_message.from_user.first_name
+        if len(parts) > 1:
+            reason = message.text.split(maxsplit=1)[1]
+    else:
+        if len(parts) > 1:
+            target_str = parts[1].replace('@', '')
+            if target_str.isdigit():
+                target_id = int(target_str)
+            else:
+                u = await db.user_map.find_one({"username": re.compile(f"^{target_str}$", re.I)})
+                if u:
+                    target_id = u['id']
+                    target_name = u['firstName']
+                    
+            if target_id and target_name == "User": 
+                 u = await db.user_map.find_one({"id": target_id})
+                 if u: target_name = u['firstName']
+                 
+            if len(parts) > 2:
+                reason = message.text.split(maxsplit=2)[2]
+                
+    return target_id, target_name, reason
+
+
 # ==========================================
 # RESTRICTED ADMIN COMMANDS
 # ==========================================
@@ -90,26 +148,3 @@ async def promote_user(message):
         await bot.reply_to(message, f"👑 <b>{html.escape(target_name)}</b> has been promoted to a <b>Full Admin</b>.", parse_mode='HTML')
     except Exception as e:
         await bot.reply_to(message, f"{pe('❌')} Failed to promote user. Check my permissions.")
-
-# ==========================================
-# MILESTONE TRACKER (CATCH-ALL)
-# ==========================================
-@bot.message_handler(func=lambda message: True, content_types=['text', 'photo', 'video', 'document', 'sticker', 'animation', 'voice'])
-async def handle_all_messages_for_milestones(message):
-    chat_id = message.chat.id
-    
-    if chat_id not in chat_message_counts:
-        chat_message_counts[chat_id] = 0
-        
-    chat_message_counts[chat_id] += 1
-    current_count = chat_message_counts[chat_id]
-
-    if current_count in MILESTONES:
-        congrats_msg = (
-            f"🎉 <b>MILESTONE ACHIEVED!</b> 🎉\n\n"
-            f"Amazing activity! This group has successfully reached <b>{current_count} messages</b>! 🚀🔥"
-        )
-        try:
-            await bot.send_message(chat_id, congrats_msg, parse_mode='HTML')
-        except Exception:
-            pass
