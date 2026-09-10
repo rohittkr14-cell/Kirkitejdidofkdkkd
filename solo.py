@@ -30,7 +30,7 @@ except ImportError:
 # 1. SETUP & CONFIGURATION
 # ==========================================
 load_dotenv()
-BOT_TOKEN = "8647892164:AAGORfPO4Y-vCFvnibwTRd90ROZYoBTtus4"
+BOT_TOKEN = "8647892164:AAGxw9ygozWtmOHxK8vGPI7ZyDgpq0b4jDQ"
 
 bot = AsyncTeleBot(BOT_TOKEN, parse_mode='HTML') 
 bot_username = ""
