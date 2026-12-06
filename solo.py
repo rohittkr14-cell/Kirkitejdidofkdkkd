@@ -30,17 +30,17 @@ except ImportError:
 # 1. SETUP & CONFIGURATION
 # ==========================================
 load_dotenv()
-BOT_TOKEN = "8647892164:AAGxw9ygozWtmOHxK8vGPI7ZyDgpq0b4jDQ"
+BOT_TOKEN = "8461987827:AAFwxB5J7bSKCk-rDthxDGkR8Hlbi51-zJc"
 
 bot = AsyncTeleBot(BOT_TOKEN, parse_mode='HTML') 
 bot_username = ""
 BOT_ID = 0  
 
-ROOT_ADMIN_ID = 7691071175
+ROOT_ADMIN_ID = 8686340235
 DYNAMIC_ADMINS = set() 
 
-LOG_CHANNEL_ID = -1004357149492   
-SCORE_CHANNEL_ID = -1004444723491 
+LOG_CHANNEL_ID = -1005772239756   
+SCORE_CHANNEL_ID = -1005637436607 
 
 DB_USER = urllib.parse.quote_plus("Cricket_231")
 DB_PASS = urllib.parse.quote_plus("Rohit1616@")
